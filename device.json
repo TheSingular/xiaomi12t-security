@@ -1,0 +1,80 @@
+{
+  "captured": "2026-12-09",
+  "device": "Xiaomi 12T (plato, global)",
+  "chipset": "MT6895",
+  "android": "15",
+  "build": "OS2.0.219.0.VLQMIXM",
+  "build_date": "2026-09-22",
+  "platform_patch_level": "2026-09-01",
+  "vendor_patch_level": "2026-09-01",
+  "vendor_api_level": 31,
+  "play_system_update": "2026-10-01",
+  "kernel": "5.10.246-android12-9-00021-gc9ff65e4f0d7-ab15866348 (GKI release android12-5.10-2025-12_r5 of 2026-07-16)",
+  "gpu": "Mali r32p1 user-space driver, kernel module mali_kbase_mt6895",
+  "official_latest": {
+    "build": "OS2.0.219.0.VLQMIXM",
+    "patch_level": "2026-09-01",
+    "patch_level_source": "signed metadata of the full package (post-security-patch-level and manifest field), read on 2026-12-09; package MD5 84ed9d82bfdb96269ccc783de279a5f6",
+    "published": "2026-09-30",
+    "installed": true,
+    "update_server": "not offered over the air (server reports 217 as latest); a manual install through the updater is refused with code 2099, \"Can't flash this ROM.\"",
+    "update_engine_verify": "signature verified and payload applicable (update_engine_client --verify, 2026-12-09)",
+    "installed_on": "2026-12-09",
+    "installed_how": "full package applied with update_engine_client from a root shell, because the update server refused it; boot image of the new slot patched with KernelSU before the reboot"
+  },
+  "google_updated_modules": [
+    "com.google.android.adbd",
+    "com.google.android.adservices",
+    "com.google.android.appsearch",
+    "com.google.android.art",
+    "com.google.android.cellbroadcast",
+    "com.google.android.configinfrastructure",
+    "com.google.android.conscrypt",
+    "com.google.android.documentsui",
+    "com.google.android.extservices",
+    "com.google.android.healthfitness",
+    "com.google.android.ipsec",
+    "com.google.android.media",
+    "com.google.android.media.swcodec",
+    "com.google.android.mediaprovider",
+    "com.google.android.neuralnetworks",
+    "com.google.android.ondevicepersonalization",
+    "com.google.android.os.statsd",
+    "com.google.android.permission",
+    "com.google.android.resolv",
+    "com.google.android.scheduling",
+    "com.google.android.sdkext",
+    "com.google.android.tethering",
+    "com.google.android.networkstack",
+    "com.google.android.captiveportallogin"
+  ],
+  "vendor_built_modules": [
+    "com.android.btservices (version code 352090000, /system/apex)",
+    "com.android.wifi (352090000, /system/apex)",
+    "com.android.nfcservices (352090000, /system/apex)",
+    "com.android.uwb (352090000, /system/apex)",
+    "com.android.profiling (352090000, /system/apex)",
+    "com.android.intentresolver (MiIntentResolver.apk, /system_ext)"
+  ],
+  "kernel_config_off": {
+    "TLS": [
+      "transport layer security",
+      "tls"
+    ]
+  },
+  "kernel_config_on": [
+    "KVM",
+    "TIPC",
+    "BT",
+    "NFC",
+    "HID",
+    "HIDRAW",
+    "UHID",
+    "F2FS_FS",
+    "FUSE_FS",
+    "DMABUF_HEAPS",
+    "ANDROID_BINDER_IPC",
+    "EXFAT_FS"
+  ],
+  "previous_build": "OS2.0.217.0.VLQMIXM, patch level 2026-08-01, kernel 5.10.236 (android12-5.10-2025-05_r3), until 2026-12-09"
+}

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Security Backports</string>
+    <string name="module_description">Backports security fixes from the Android Security Bulletins to a phone whose vendor updates have ended. Phone process: bounds and null checks in the MMS PDU parser of the framework (CVE-2026-58865, CVE-2026-58814), so a malformed MMS or WAP push message is rejected instead of crashing the process. Each fix checks itself when the process starts and removes its hooks if a check fails. The result of every start is added to files/secbackports-status.txt in the application\'s device-protected storage, and logged under the tag SecBackports.</string>
+</resources>

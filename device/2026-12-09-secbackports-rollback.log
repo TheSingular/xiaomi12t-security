@@ -1,0 +1,5 @@
+2026-12-09 12:21:53 armed for 240 s
+2026-12-09 12:25:54 no keep flag; disabling the module
+Disabled: [io.github.thesingular.secbackports]
+Failed: []
+2026-12-09 12:25:54 rolled back; phone process 20018 restarted

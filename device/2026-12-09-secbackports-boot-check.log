@@ -1,0 +1,21 @@
+boot check written 2026-12-09 12:39:43; build OS2.0.219.0.VLQMIXM; phone process pid 4029
+--- module lines from the log buffer
+--------- beginning of main
+12-09 12:38:25.721  1268  1268 ? cust_nvram: chipId[0x6895], adieId[0x6637]
+12-09 12:38:25.913  1257  1257 ? cust_nvram: chipId[0x6895], adieId[0x6637]
+12-09 12:38:30.207  1165  1165 ? cust_nvram: chipId[0x6895], adieId[0x6637]
+12-09 12:38:50.995  1124  1130 ? cust_nvram: chipId[0x6895], adieId[0x6637]
+12-09 12:38:51.127  4029  4029 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 12:38:51.127  4029  4029 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 127 is outside the table of 83
+12-09 12:38:51.128  4029  4029 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 12:38:51.128  4029  4029 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 12:38:51.128  4029  4029 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 12:38:51.128  4029  4029 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 12:38:51.128  4029  4029 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 12:38:51.132  4029  4029 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 12:38:51.132  4029  4029 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 12:38:51.132  4029  4029 I SecBackports: io.github.thesingular.secbackports: MMS PDU parser fixes active (CVE-2026-58865, CVE-2026-58814): 16 checks passed
+--- framework log: module loading
+[ 2026-12-09T12:38:51.015     1001:  4029:  4029 D/VectorModuleManager ] Loading module io.github.thesingular.secbackports
+[ 2026-12-09T12:38:51.021     1001:  4029:  4029 V/VectorModuleManager ] Loading class class io.github.thesingular.secbackports.ModuleMain
+[ 2026-12-09T12:38:51.022     1001:  4029:  4029 D/VectorModuleManager ] Loaded module io.github.thesingular.secbackports successfully.

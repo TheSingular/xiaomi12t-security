@@ -1,0 +1,20 @@
+{
+  "CVE-2026-58865": {
+    "lane": "manual",
+    "status": "fixed by hook in the phone process (active since 2026-12-09)",
+    "note": "Checked 2026-12-09 on build OS2.0.217.0.VLQMIXM: all three changed places of the upstream fix 60f9d9a0bcac still have the old code in com.google.android.mms.pdu.PduParser (/system/framework/framework.jar, classes5.dex). The harness shows the stock parser throwing ArrayIndexOutOfBoundsException and NullPointerException on the upstream test inputs, and the guards of the module passing them. Rechecked on OS2.0.219.0.VLQMIXM after the update: still present, same harness result. The module is loaded into com.android.phone at every start of that process and logged 16 passed checks there on 2026-12-09 12:38. The fix covers that process only. See fixes/mms-pdu-parser.md."
+  },
+  "CVE-2026-58814": {
+    "lane": "manual",
+    "status": "fixed by hook in the phone process (active since 2026-12-09)",
+    "note": "Checked 2026-12-09 on build OS2.0.217.0.VLQMIXM: PduParser.parseContentType() rejects a value length only when it is larger than the available bytes; the upstream fix 7fb1f1303eaf adds the negative case. The harness shows the stock parser ending in OutOfMemoryError on the upstream test input, and the guard of the module passing it. Rechecked on OS2.0.219.0.VLQMIXM after the update: still present, same harness result. The module is loaded into com.android.phone at every start of that process and logged 16 passed checks there on 2026-12-09 12:38. The fix covers that process only. See fixes/mms-pdu-parser.md."
+  },
+  "CVE-2026-49932": {
+    "note": "Was present on build OS2.0.217.0.VLQMIXM: parseParts() had none of the checks of the upstream fix 1c37e9ef69ea (data length, nesting depth, empty nested body). Fixed by OS2.0.219.0.VLQMIXM: the three log messages that the fix adds are in the parser class of the installed framework (checked 2026-12-09 after the update)."
+  },
+  "CVE-2026-58854": {
+    "lane": "n/a",
+    "status": "not applicable",
+    "note": "Checked 2026-12-09: the fix is in the media tuner service, and the phone registers no tuner service (service list has no tuner entry)."
+  }
+}

@@ -1,0 +1,14 @@
+# Downloaded bulletin pages and commit metadata; tools/refresh.sh fetches them again.
+cache/
+
+# Python
+__pycache__/
+*.pyc
+
+# Editors
+.idea/
+*.iml
+.vscode/
+
+# Built packages, wherever they end up
+*.apk

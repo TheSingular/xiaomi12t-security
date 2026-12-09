@@ -1,0 +1,4 @@
+# Everything is text with Unix line endings, except what is listed as binary.
+* text=auto eol=lf
+*.jar binary
+*.bat text eol=crlf

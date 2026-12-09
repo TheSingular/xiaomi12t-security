@@ -1,0 +1,17 @@
+Security Backports
+
+This module contains ports of fixes from the Android Open Source Project and
+test inputs taken from its regression tests:
+
+  platform/frameworks/base
+    telephony/common/com/google/android/mms/pdu/PduParser.java
+    tests/TelephonyCommonTests/src/com/google/android/mms/pdu/PduParserTest.java
+    changes 60f9d9a0bcac12ff87eec843d42693a18164f5e0 and
+            7fb1f1303eaf1766e49b27add02f1c3c7c719f82
+
+  Copyright (C) The Android Open Source Project
+  Licensed under the Apache License, Version 2.0
+  https://www.apache.org/licenses/LICENSE-2.0 (copy in ../LICENSES/Apache-2.0.txt)
+
+The module does not include any code of the phone's vendor. It refers to
+framework classes by name at run time.

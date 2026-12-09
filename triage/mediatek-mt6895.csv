@@ -1,0 +1,100 @@
+mediatek_bulletin,cve,severity,subcomponent,cwe
+2026-09,CVE-2026-20501,High,vdec,CWE-122 Heap-based Buffer Overflow
+2026-09,CVE-2026-20502,High,vdec,CWE-122 Heap-based Buffer Overflow
+2026-09,CVE-2026-20503,High,Modem,CWE-617 Reachable Assertion
+2026-09,CVE-2026-20506,Medium,Audio HAL,CWE-416 Use After Free
+2026-09,CVE-2026-20507,Medium,Audio HAL,CWE-416 Use After Free
+2026-09,CVE-2026-20508,Medium,Power HAL,CWE-843 Access of Resource Using Incompatible Type ('Type Confusion')
+2026-09,CVE-2026-20509,Medium,Power HAL,CWE-121 Stack-based Buffer Overflow
+2026-09,CVE-2026-20510,Medium,camera middleware,CWE-415 Double Free
+2026-09,CVE-2026-20512,Medium,Audio HAL,CWE-307 Improper Restriction of Excessive Authentication Attempts
+2026-09,CVE-2026-20513,Medium,Audio HAL,CWE-35 Path Traversal: '.../...//'
+2026-09,CVE-2026-20514,Medium,Audio HAL,CWE-307 Improper Restriction of Excessive Authentication Attempts
+2026-10,CVE-2026-20519,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-10,CVE-2026-20520,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-10,CVE-2026-20521,High,Video HAL,CWE-121 Stack-based Buffer Overflow
+2026-10,CVE-2026-20526,High,Modem,CWE-787 Out-of-bounds Write
+2026-10,CVE-2026-20527,High,Modem,CWE-129 Improper Validation of Array Index
+2026-10,CVE-2026-20533,Medium,display,CWE-190 Integer Overflow or Wraparound
+2026-10,CVE-2026-20534,Medium,Modem,CWE-125 Out-of-bounds Read
+2026-10,CVE-2026-20538,Medium,Modem,CWE-126 Buffer Over-read
+2026-10,CVE-2026-20539,Medium,Modem,CWE-126 Buffer Over-read
+2026-10,CVE-2026-20540,Medium,Modem,CWE-126 Buffer Over-read
+2026-10,CVE-2026-20541,Medium,Modem,CWE-126 Buffer Over-read
+2026-10,CVE-2026-20543,Medium,Modem,CWE-215 Insertion of Sensitive Information Into Debugging Code
+2026-10,CVE-2026-20544,Medium,meta,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20499,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20545,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20546,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20547,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20548,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20549,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20553,High,DA,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20554,High,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20556,High,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20561,High,Modem,CWE-125 Out-of-bounds Read
+2026-11,CVE-2026-20562,High,Modem,CWE-1284 Improper Validation of Specified Quantity in Input
+2026-11,CVE-2026-20563,High,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20564,High,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20565,High,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20566,Medium,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20567,Medium,afe,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20568,Medium,afe,CWE-416 Use After Free
+2026-11,CVE-2026-20571,Medium,afe,CWE-843 Access of Resource Using Incompatible Type ('Type Confusion')
+2026-11,CVE-2026-20573,Medium,afe,CWE-415 Double Free
+2026-11,CVE-2026-20574,Medium,afe,CWE-843 Access of Resource Using Incompatible Type ('Type Confusion')
+2026-11,CVE-2026-20575,Medium,afe,CWE-843 Access of Resource Using Incompatible Type ('Type Confusion')
+2026-11,CVE-2026-20576,Medium,afe,CWE-191 Integer Underflow (Wrap or Wraparound)
+2026-11,CVE-2026-20583,Medium,usb,CWE-416 Use After Free
+2026-11,CVE-2026-20584,Medium,usb,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20585,Medium,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-20590,Medium,display,CWE-121 Stack-based Buffer Overflow
+2026-11,CVE-2026-20593,Medium,Modem,CWE-617 Reachable Assertion
+2026-11,CVE-2026-20594,Medium,Modem,CWE-125 Out-of-bounds Read
+2026-11,CVE-2026-20595,Medium,neuropilot,CWE-1286 Improper Validation of Syntactic Correctness of Input
+2026-11,CVE-2026-20596,Medium,Modem,CWE-125 Out-of-bounds Read
+2026-11,CVE-2026-20597,Medium,Modem,CWE-125 Out-of-bounds Read
+2026-11,CVE-2026-20599,Medium,Modem,CWE-280 Improper Handling of Insufficient Permissions or Privileges
+2026-11,CVE-2026-68589,Medium,Modem,CWE-787 Out-of-bounds Write
+2026-11,CVE-2026-68590,Medium,ip_stack,CWE-125 Out-of-bounds Read
+2026-11,CVE-2026-68591,Medium,ccci,CWE-732 Incorrect Permission Assignment for Critical Resource
+2026-12,CVE-2026-68592,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68593,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68594,Critical,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68596,High,venc,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68600,High,DA,CWE-190 Integer Overflow or Wraparound
+2026-12,CVE-2026-68606,High,Modem,CWE-476 NULL Pointer Dereference
+2026-12,CVE-2026-68611,High,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68612,High,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68613,High,Modem,CWE-125 Out-of-bounds Read
+2026-12,CVE-2026-68614,High,Modem,CWE-125 Out-of-bounds Read
+2026-12,CVE-2026-68615,High,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68616,High,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68617,High,Modem,CWE-121 Stack-based Buffer Overflow
+2026-12,CVE-2026-68618,High,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68619,High,Modem,CWE-122 Heap-based Buffer Overflow
+2026-12,CVE-2026-68629,Medium,venc,CWE-416 Use After Free
+2026-12,CVE-2026-68634,Medium,imgsys,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68635,Medium,imgsys,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68636,Medium,imgsys,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68637,Medium,imgsys,CWE-416 Use After Free
+2026-12,CVE-2026-68638,Medium,imgsys,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68643,Medium,display,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68644,Medium,ccci,CWE-416 Use After Free
+2026-12,CVE-2026-68645,Medium,ccci,CWE-416 Use After Free
+2026-12,CVE-2026-68647,Medium,display,CWE-416 Use After Free
+2026-12,CVE-2026-68648,Medium,display,CWE-416 Use After Free
+2026-12,CVE-2026-68650,Medium,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68652,Medium,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68653,Medium,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68654,Medium,Modem,CWE-201 Insertion of Sensitive Information Into Sent Data
+2026-12,CVE-2026-68655,Medium,Modem,CWE-201 Insertion of Sensitive Information Into Sent Data
+2026-12,CVE-2026-68656,Medium,Modem,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68658,Medium,wlan,CWE-121 Stack-based Buffer Overflow
+2026-12,CVE-2026-68659,Medium,wlan,CWE-121 Stack-based Buffer Overflow
+2026-12,CVE-2026-68663,Medium,Modem,CWE-312 Cleartext Storage of Sensitive Information
+2026-12,CVE-2026-68664,Medium,Modem,CWE-401 Missing Release of Memory after Effective Lifetime
+2026-12,CVE-2026-68665,Medium,Modem,CWE-125 Out-of-bounds Read
+2026-12,CVE-2026-68666,Medium,gnss,CWE-35 Path Traversal: '.../...//'
+2026-12,CVE-2026-68669,Medium,preloader,CWE-787 Out-of-bounds Write
+2026-12,CVE-2026-68671,High,Modem,CWE-617 Reachable Assertion

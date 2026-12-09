@@ -1,0 +1,25 @@
+Xiaomi 12T security patch tracking
+
+The tables in triage/ are derived from public sources. They list identifiers,
+ratings and affected versions as those sources state them, and add this
+project's own assessment for one device.
+
+  Android Security Bulletins, Android Open Source Project
+    https://source.android.com/docs/security/bulletin/asb-overview
+
+  Commit subjects and file paths of the fixes, Android Open Source Project
+    https://android.googlesource.com/
+
+  Product Security Bulletins, MediaTek Inc.
+    https://corp.mediatek.com/product-security-bulletin
+    Only the identifier, severity, component and weakness class of an entry
+    are listed, for entries that name the chipset of this device.
+
+  Generic Kernel Image release builds, Android Open Source Project
+    https://source.android.com/docs/core/architecture/kernel/gki-android12-5_10-release-builds
+
+The module in module/ follows changes of the Android Open Source Project and
+uses inputs of its regression tests; see module/NOTICE.
+
+This project is not affiliated with Xiaomi, MediaTek, Arm or Google, and
+contains none of their binaries.
