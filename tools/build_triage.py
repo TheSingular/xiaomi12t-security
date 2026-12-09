@@ -322,6 +322,7 @@ def main():
             if decided:
                 lane = decided.get("lane", lane)
                 status = decided.get("status", status)
+                component = decided.get("component", component)
                 note = decided.get("note", note)
             subjects = []
             for _project, sha in links:

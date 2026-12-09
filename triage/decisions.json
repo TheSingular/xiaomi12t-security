@@ -4,6 +4,12 @@
     "status": "fixed by hook in the phone process (active since 2026-12-09)",
     "note": "Checked 2026-12-09 on build OS2.0.217.0.VLQMIXM: all three changed places of the upstream fix 60f9d9a0bcac still have the old code in com.google.android.mms.pdu.PduParser (/system/framework/framework.jar, classes5.dex). The harness shows the stock parser throwing ArrayIndexOutOfBoundsException and NullPointerException on the upstream test inputs, and the guards of the module passing them. Rechecked on OS2.0.219.0.VLQMIXM after the update: still present, same harness result. The module is loaded into com.android.phone at every start of that process and logged 16 passed checks there on 2026-12-09 12:38. The fix covers that process only. See fixes/mms-pdu-parser.md."
   },
+  "CVE-2026-55265": {
+    "lane": "manual",
+    "status": "open (fix installed on 2026-12-09; the phone process loads it at its next start)",
+    "component": "framework.jar (telephony classes)",
+    "note": "The bulletin gives no source link for this entry, only the reference A-517377150. That bug number is in the commit message of AOSP change 825ab7ca7739, \"Fix potential OOM in PduParser by using stream skip\" (platform/frameworks/base, committed 2026-08-21). Checked 2026-12-09 on build OS2.0.219.0.VLQMIXM: skipWapValue() and the content disposition branch of parsePartHeaders() in com.google.android.mms.pdu.PduParser (/system/framework/framework.jar, classes5.dex) still allocate a buffer of the length the message declares, and parseParts() does not check the header length of a part. The harness shows the stock parser ending in OutOfMemoryError on the upstream test input and on a variant for the content disposition. Version 1.1.0 of the module adds guards for both places. It was installed on 2026-12-09 and passed all 33 checks under the hook in a test process on the phone (com.android.traceur), twice. The phone process still runs the code it loaded at its last start and loads 1.1.0 at its next start. See fixes/mms-pdu-parser.md."
+  },
   "CVE-2026-58814": {
     "lane": "manual",
     "status": "fixed by hook in the phone process (active since 2026-12-09)",

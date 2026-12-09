@@ -116,12 +116,17 @@ Android Security Bulletins 2026-09 to 2026-12 (`triage/summary.md`):
   contains each fix has not been checked.
 - MediaTek's own bulletins for the same months list MT6895 in 99 entries
   (11 critical, 27 high, 61 medium); see `triage/mediatek-mt6895.csv`.
-- Four rows were checked against the phone:
+- Five rows were checked against the phone:
   - CVE-2026-58865 (2026-10, critical) and CVE-2026-58814 (2026-11, critical)
     are both present in the framework's MMS PDU parser. A fix for both is
     installed as a hook module and passes its 16 checks inside the phone
     process at every start of it; see
     [fixes/mms-pdu-parser.md](fixes/mms-pdu-parser.md).
+  - CVE-2026-55265 (2026-10, critical) is present in the same parser. The
+    bulletin names no source change for it; it was matched to one through its
+    bug number. Guards for it are installed as version 1.1.0 of the module
+    and passed their checks in a test process on the phone. The phone process
+    loads them at its next start, so the row still counts as open.
   - CVE-2026-49932 (2026-09, critical) was present in the same parser on 217
     and is fixed in 219: the log messages its fix adds are in the installed
     framework.

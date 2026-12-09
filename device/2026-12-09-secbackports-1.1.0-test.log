@@ -1,0 +1,72 @@
+# Security Backports 1.1.0, first runs under the hook, in the test application com.android.traceur
+# build OS2.0.219.0.VLQMIXM, patch level 2026-09-01, package SHA-256 1b0881c76fca1dc542e2cdc712e6ef61835a7e1b13f217fff43ca4eab7c63bb1
+#
+# status record after two starts (/data/user_de/0/com.android.traceur/files/secbackports-status.txt):
+2026-12-09T15:12:13+03:00 module=1.1.0 build=OS2.0.219.0.VLQMIXM process=com.android.traceur pid=20454 mms-pdu-parser: active (CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks passed
+2026-12-09T15:12:39+03:00 module=1.1.0 build=OS2.0.219.0.VLQMIXM process=com.android.traceur pid=20881 mms-pdu-parser: active (CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks passed
+#
+# log lines of the module, tag SecBackports, both starts (logcat -d -t "12-09 15:12:13.000" -s SecBackports:V):
+12-09 15:12:13.989 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 15:12:13.989 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 127 is outside the table of 83
+12-09 15:12:13.989 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 15:12:13.990 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:13.990 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:13.990 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:13.990 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 15:12:13.991 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:13.991 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 15:12:13.994 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 4 with 3 octets left
+12-09 15:12:13.994 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length -1 with 1 octets left
+12-09 15:12:13.994 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 2147483645 with 0 octets left
+12-09 15:12:13.994 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 8 with 2 octets left
+12-09 15:12:13.995 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 2147483645 with 0 octets left
+12-09 15:12:13.995 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: value length 5 in a part header with 1 octets left
+12-09 15:12:13.995 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: value length 2147483647 in a part header with 1 octets left
+12-09 15:12:13.995 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 7 with 2 octets left
+12-09 15:12:13.996 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 2147483645 with 0 octets left
+12-09 15:12:13.996 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: value length 5 in a part header with 1 octets left
+12-09 15:12:13.996 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: value length 2147483647 in a part header with 1 octets left
+12-09 15:12:13.996 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 15:12:13.996 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 127 is outside the table of 83
+12-09 15:12:13.996 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 15:12:13.996 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:13.997 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:13.997 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:13.997 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 15:12:13.997 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:13.997 20454 20454 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 15:12:13.997 20454 20454 I SecBackports: io.github.thesingular.secbackports: MMS PDU parser fixes active (CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks passed
+12-09 15:12:14.000 20454 20454 I SecBackports: io.github.thesingular.secbackports: Status recorded in /data/user_de/0/com.android.traceur/files/secbackports-status.txt
+12-09 15:12:39.213 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 15:12:39.213 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 127 is outside the table of 83
+12-09 15:12:39.213 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 15:12:39.213 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:39.214 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:39.214 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:39.214 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 15:12:39.215 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:39.215 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 15:12:39.218 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 4 with 3 octets left
+12-09 15:12:39.218 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length -1 with 1 octets left
+12-09 15:12:39.218 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 2147483645 with 0 octets left
+12-09 15:12:39.218 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 8 with 2 octets left
+12-09 15:12:39.218 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 2147483645 with 0 octets left
+12-09 15:12:39.219 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: value length 5 in a part header with 1 octets left
+12-09 15:12:39.219 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: value length 2147483647 in a part header with 1 octets left
+12-09 15:12:39.219 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 7 with 2 octets left
+12-09 15:12:39.219 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: skip length 2147483645 with 0 octets left
+12-09 15:12:39.219 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: value length 5 in a part header with 1 octets left
+12-09 15:12:39.219 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-55265: value length 2147483647 in a part header with 1 octets left
+12-09 15:12:39.220 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 15:12:39.220 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 127 is outside the table of 83
+12-09 15:12:39.220 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 15:12:39.220 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:39.220 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:39.221 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:39.221 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: content type index 83 is outside the table of 83
+12-09 15:12:39.221 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58865: empty charset parameter skipped
+12-09 15:12:39.221 20881 20881 W SecBackports: io.github.thesingular.secbackports: CVE-2026-58814: negative value length -2147483648
+12-09 15:12:39.221 20881 20881 I SecBackports: io.github.thesingular.secbackports: MMS PDU parser fixes active (CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks passed
+12-09 15:12:39.223 20881 20881 I SecBackports: io.github.thesingular.secbackports: Status recorded in /data/user_de/0/com.android.traceur/files/secbackports-status.txt
+#
+# fatal errors in that time (AndroidRuntime FATAL): 0

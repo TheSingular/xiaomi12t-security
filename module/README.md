@@ -6,7 +6,7 @@ place and puts a guard in front of it; the records are in `../fixes/`.
 
 | Fix | Issues | Scope |
 |---|---|---|
-| MMS PDU parser | CVE-2026-58865, CVE-2026-58814 | `com.android.phone` |
+| MMS PDU parser | CVE-2026-58865, CVE-2026-58814, CVE-2026-55265 | `com.android.phone` |
 
 ## Requirements
 
@@ -43,9 +43,12 @@ adb shell cat /data/user_de/0/com.android.phone/files/secbackports-status.txt
 ```
 
 (the file belongs to the application, so this needs a root shell). A healthy
-line ends in `active (CVE-2026-58865, CVE-2026-58814): 16 checks passed`; a line
-with `NOT active` says why. The same result is logged under the tag
-`SecBackports`, where it does not stay long.
+line of version 1.1.0 ends in
+`active (CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks passed`. The
+two groups of guards are checked separately: a line that starts with
+`partly active` or `NOT active` says which issues are not covered and why. The
+same result is logged under the tag `SecBackports`, where it does not stay
+long.
 
 ## Test without installing
 

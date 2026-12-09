@@ -14,7 +14,8 @@ import java.util.List;
  * the AOSP fixes ({@code tests/TelephonyCommonTests/.../PduParserTest.java} in
  * platform/frameworks/base, Apache License 2.0), plus one variant marked as such. They are
  * malformed messages of a few octets that make an unfixed parser throw; none of them does
- * anything beyond that.
+ * anything beyond that. The fifth test of that file belongs to another fix and is in
+ * {@link PduLengthChecks}.
  */
 final class PduParserChecks {
     /** WSP parameter tokens as the parser's map uses them. */
@@ -48,7 +49,7 @@ final class PduParserChecks {
         }
     }
 
-    private interface Body {
+    interface Body {
         /** Returns null if the check holds, otherwise what was wrong. */
         String run() throws Throwable;
     }
@@ -156,12 +157,9 @@ final class PduParserChecks {
      * Unless {@code alwaysRunAllocationCase} is set, it is only run when the invalid-index
      * message parsed cleanly: both reach the guarded method through the same stock caller, so
      * the first one shows that this path goes through the guard.
-     *
-     * @param olderCase also run the regression test of an older fix that shares the AOSP test
-     *     file; it too makes an unfixed parser try a very large allocation
      */
-    static List<Outcome> fullParse(Parser parser, String[] types, boolean alwaysRunAllocationCase,
-            boolean olderCase) {
+    static List<Outcome> fullParse(Parser parser, String[] types,
+            boolean alwaysRunAllocationCase) {
         int outside = 0x80 | Math.min(types.length, 0x7F);
         List<Outcome> out = new ArrayList<>();
         Outcome index = check("full parse: invalid content type index", () -> {
@@ -194,16 +192,6 @@ final class PduParserChecks {
             out.add(new Outcome("full parse: negative value length", false,
                     "not run: the parser does not reach the guard from its own code"));
         }
-        if (olderCase) {
-            out.add(check("full parse: huge part header length (older fix)", () -> {
-                Object pdu = parser.parse(message(0x84, 0xA3,
-                        0x01, // one part
-                        0x87, 0xFF, 0xFF, 0xFF, 0x7F, // part header length 0x7FFFFFFF
-                        0x00, // part data length
-                        0x83)); // part content type
-                return pdu == null ? null : "a PDU was returned";
-            }));
-        }
         return out;
     }
 
@@ -226,7 +214,7 @@ final class PduParserChecks {
     }
 
     /** The common start of the test messages: a Send-Req with the mandatory headers. */
-    private static byte[] message(int... rest) {
+    static byte[] message(int... rest) {
         int[] head = {
             0x8C, 0x80, // Message-Type: Send-Req
             0x98, '1', '2', '3', 0x00, // Transaction-ID: "123"
@@ -238,13 +226,13 @@ final class PduParserChecks {
         return bytes(all);
     }
 
-    private static byte[] bytes(int... octets) {
+    static byte[] bytes(int... octets) {
         byte[] data = new byte[octets.length];
         for (int i = 0; i < octets.length; i++) data[i] = (byte) octets[i];
         return data;
     }
 
-    private static ByteArrayInputStream octets(int... octets) {
+    static ByteArrayInputStream octets(int... octets) {
         return new ByteArrayInputStream(bytes(octets));
     }
 
@@ -258,11 +246,11 @@ final class PduParserChecks {
                 : in.available() + " octets left, expected " + octetsLeft;
     }
 
-    private static boolean isText(Object value, String expected) {
+    static boolean isText(Object value, String expected) {
         return value instanceof byte[] && Arrays.equals((byte[]) value, expected.getBytes());
     }
 
-    private static Outcome check(String name, Body body) {
+    static Outcome check(String name, Body body) {
         try {
             String wrong = body.run();
             return new Outcome(name, wrong == null, wrong == null ? "ok" : wrong);

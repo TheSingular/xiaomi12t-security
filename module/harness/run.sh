@@ -19,6 +19,7 @@ trap 'rm -rf "$work"' EXIT
 mkdir "$work/classes" "$work/dex"
 javac -nowarn --release 17 -d "$work/classes" \
     "$sources/PduParserFix.java" "$sources/PduParserChecks.java" \
+    "$sources/PduLengthFix.java" "$sources/PduLengthChecks.java" \
     "$here/src/io/github/thesingular/secbackports/Harness.java"
 # shellcheck disable=SC2046
 "$d8" --min-api 33 --output "$work/dex" $(find "$work/classes" -name '*.class')

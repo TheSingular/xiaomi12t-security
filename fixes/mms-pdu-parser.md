@@ -1,14 +1,21 @@
-# MMS PDU parser: CVE-2026-58865 and CVE-2026-58814
+# MMS PDU parser: CVE-2026-58865, CVE-2026-58814 and CVE-2026-55265
 
-Status on 2026-12-09: the module is installed, enabled for the phone process
-and confirmed there: it is loaded when that process starts and logged 16
-passed checks. Both issues are closed for the phone process, and only for it
-(see Limits).
+Status on 2026-12-09:
+
+- CVE-2026-58865 and CVE-2026-58814: the module is installed, enabled for the
+  phone process and confirmed there. It is loaded when that process starts and
+  logged 16 passed checks. Both issues are closed for the phone process, and
+  only for it (see Limits).
+- CVE-2026-55265: the guards are in version 1.1.0 of the module, which is
+  installed. In a test process on the phone it passed all 33 checks under the
+  hook, twice. The phone process still runs the code of version 1.0.0, which it
+  loaded at its last start, and loads 1.1.0 at its next start. Until then this
+  issue is open on the phone.
 
 ## The issues
 
-Both are in `com.google.android.mms.pdu.PduParser`, the framework's parser for
-MMS and WAP push messages. On this phone the class is in
+All three are in `com.google.android.mms.pdu.PduParser`, the framework's parser
+for MMS and WAP push messages. On this phone the class is in
 `/system/framework/framework.jar` (classes5.dex) and is built by Xiaomi, so
 Google Play does not update it.
 
@@ -16,19 +23,43 @@ Google Play does not update it.
 |---|---|---|---|---|
 | CVE-2026-58865 | 2026-10 | Critical, denial of service | [60f9d9a0bcac](https://android.googlesource.com/platform/frameworks/base/+/60f9d9a0bcac12ff87eec843d42693a18164f5e0) | A content type given as a number is used as an index into a table of 83 entries without a range check. Two more places dereference a missing parameter map or a missing charset string. |
 | CVE-2026-58814 | 2026-11 | Critical, denial of service | [7fb1f1303eaf](https://android.googlesource.com/platform/frameworks/base/+/7fb1f1303eaf1766e49b27add02f1c3c7c719f82) | A value length that overflows to a negative number passes the length check and becomes the length of a parameter block, which ends in an allocation of about 2 GiB. |
+| CVE-2026-55265 | 2026-10 | Critical, denial of service | [825ab7ca7739](https://android.googlesource.com/platform/frameworks/base/+/825ab7ca77396c35d090994205ccdf06d110fc78) | A part declares the length of its header block, and a content disposition header declares the length of its value. Both are used as the size of a buffer without being compared with what is left of the message, in `skipWapValue` and in `parsePartHeaders`. A message of 22 octets asks for about 2 GiB. |
 
-Checked on build OS2.0.217.0.VLQMIXM by decompiling the class and comparing it
-with both upstream changes: all four changed places still have the old code.
-OS2.0.219.0.VLQMIXM behaves the same in the tests below, as expected for a
-build at patch level 2026-09-01.
+The first two were checked on build OS2.0.217.0.VLQMIXM by decompiling the class
+and comparing it with both upstream changes: all four changed places still have
+the old code. OS2.0.219.0.VLQMIXM behaves the same in the tests below, as
+expected for a build at patch level 2026-09-01.
 MediaTek's subclass `MtkPduParser` (in `mediatek-telephony-common.jar`) inherits
 the affected methods and does not copy them.
+
+### How CVE-2026-55265 was identified
+
+The bulletin gives no source link for this entry, only the reference
+A-517377150. The link was found the other way round: that bug number is in the
+commit message of the change in the table, "Fix potential OOM in PduParser by
+using stream skip", which sits in the upstream history of the parser between
+the fixes for the other two issues (committed 2026-08-21). It adds a length
+check, `isInvalidLength`, in `parseParts`, `skipWapValue` and `parsePartHeaders`,
+and replaces the buffer in `skipWapValue` by a call to `skip()`.
+
+Checked on build OS2.0.219.0.VLQMIXM by decompiling the class: `skipWapValue`
+and the content disposition branch of `parsePartHeaders` allocate the length the
+message declares, and `parseParts` does not check the header length of a part.
+
+In that upstream branch the regression test for this issue,
+`testParse_malformedHugeHeaderLength_doesNotOOM`, arrived before its fix: the
+change for CVE-2026-58865 (2026-08-05) creates the test file with this test in
+it, and the length check follows sixteen days later. This is why an earlier
+version of this record listed the message as an upstream test of an older,
+unidentified fix.
 
 ## The fix
 
 `module/` is an LSPosed module (libxposed API 102), `Security Backports`,
 package `io.github.thesingular.secbackports`. It leaves the stock methods in
-place and puts a guard in front of two of them:
+place and puts guards in front of them.
+
+For CVE-2026-58865 and CVE-2026-58814 (class `PduParserFix`):
 
 - `parseContentType`: the guard reads the first octets the way the stock code
   does. For a content type index outside the table, and for a negative value
@@ -43,10 +74,46 @@ Differences from upstream, on malformed input only: after 8 empty charset
 parameters in one block the rest of the block is skipped instead of parsed; the
 scratch map replaces upstream's per-call null checks with the same result.
 
+For CVE-2026-55265 (class `PduLengthFix`, since version 1.1.0) three guards
+work together:
+
+- `skipWapValue`: a length that is negative or larger than the rest of the data
+  is answered with -1, as the fixed upstream code does, without reading
+  anything.
+- `parseValueLength`, only while part headers are being parsed: a value length
+  larger than the rest of the data is replaced by 0, so that the stock code
+  allocates nothing, and the header block is marked as invalid. Inside the
+  part headers the content disposition is the only caller of this method.
+- `parsePartHeaders`: answers "invalid" for a header block marked that way,
+  which is what the fixed upstream code returns for it.
+
+The stock loop over the part headers is handed to the interpreter before it is
+hooked. Compiled code may have the calls to the two small methods inlined,
+where a hook does not reach them.
+
+Differences from upstream, on malformed input only:
+
+- The fixed `parseParts` rejects a part whose declared header length exceeds
+  the rest of the message before it reads the part. A method cannot be changed
+  in the middle from outside, so here such a part is rejected a little later,
+  when the parser tries to skip beyond the data. No message is returned either
+  way.
+- After an oversized content disposition the fixed code returns at once. Here
+  the stock loop first reads on to the end of the header block.
+- For a valid length the stock `skipWapValue` still runs and allocates a
+  buffer, at most as large as the rest of the message; the fixed code calls
+  `skip()` instead.
+
 When the module loads in a process it installs the hooks, runs its checks
-against the hooked parser, and removes the hooks again if any check fails. The
-log tag is `SecBackports`. The default scope is `com.android.phone`, the process
-that handles WAP push and runs the MMS service.
+against the hooked parser, and removes hooks again if a check fails. Since
+version 1.1.0 the two classes are installed and checked as separate groups: a
+failed check removes the hooks of its own group only, and the status line says
+which issues are covered. The second group hooks a method that the guards of
+the first one call, so once both are in place the checks of the first group are
+run again; if they no longer hold, the second group is removed. The log tag is
+`SecBackports`. The default scope is
+`com.android.phone`, the process that handles WAP push and runs the MMS
+service.
 
 Since version 1.0.1 every start also adds one line to a status record in the
 hooked application's own device-protected storage, because the log lines of a
@@ -59,16 +126,21 @@ A line looks like this (it keeps the last 50):
 
     2026-12-09T12:47:41+03:00 module=1.0.1 build=OS2.0.219.0.VLQMIXM process=com.android.traceur pid=28579 mms-pdu-parser: active (CVE-2026-58865, CVE-2026-58814): 16 checks passed
 
-If the checks fail or the hooks cannot be installed, the line says `NOT active`
-and why. The file belongs to the application, so reading it needs root:
+Version 1.1.0 names all three issues there and counts 33 checks:
+
+    2026-12-09T15:12:13+03:00 module=1.1.0 build=OS2.0.219.0.VLQMIXM process=com.android.traceur pid=20454 mms-pdu-parser: active (CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks passed
+
+If only one group passes, the line starts with `partly active` and names both. If the
+checks fail or the hooks cannot be installed, the line says `NOT active` and
+why. The file belongs to the application, so reading it needs root:
 `adb shell cat <path>`.
 
 ## Tests
 
 `module/harness/run.sh` runs the same checks with `app_process` in a process of
 its own, against the phone's real parser classes and without the hooking
-framework. Result on 2026-12-09, the same on builds OS2.0.217.0.VLQMIXM and
-OS2.0.219.0.VLQMIXM:
+framework. Result on 2026-12-09 on build OS2.0.219.0.VLQMIXM; the first two
+tables were the same on OS2.0.217.0.VLQMIXM.
 
 | Check | Stock parser | With the guards |
 |---|---|---|
@@ -94,14 +166,61 @@ this needs the hook, and the module checks it when it loads):
 | element descriptor before the content type (own variant) | NullPointerException |
 | empty charset (upstream test) | NullPointerException |
 | negative value length (upstream test) | OutOfMemoryError |
-| huge part header length (upstream test, see Limits) | OutOfMemoryError |
+
+CVE-2026-55265, the method that can be called directly:
+
+| Check | Stock parser | With the guard |
+|---|---|---|
+| skip inside the data | ok | ok |
+| skip to the end of the data | ok | ok |
+| skip length beyond the data | answers -1, but only after reading to the end of the data | ok |
+| negative skip length | NegativeArraySizeException | ok |
+| huge skip length | OutOfMemoryError | ok |
+
+CVE-2026-55265, through the stock loop over the part headers and through
+`PduParser.parse()`, stock parser only. The guards for these act from inside
+the stock code and need the hook:
+
+| Input | Stock parser |
+|---|---|
+| part headers: content location | ok |
+| part headers: disposition with a file name | ok |
+| part headers: unknown header, rest skipped | ok |
+| part headers: header length beyond the data (own variant) | "invalid", but only after reading to the end of the data |
+| part headers: huge header length | OutOfMemoryError |
+| part headers: disposition length beyond the data (own variant) | accepted as valid |
+| part headers: huge disposition length (own variant) | OutOfMemoryError |
+| message with one part, its headers and data | ok |
+| message: part header length beyond the data (own variant) | no message returned |
+| message: huge part header length (upstream test) | OutOfMemoryError |
+| message: disposition length beyond the data (own variant) | a message is returned |
+| message: huge disposition length (own variant) | OutOfMemoryError |
+
+Each input with a huge length has a twin with a length that is only a few
+octets too large. It takes the same path without a large allocation and shows
+whether the guard is in effect there. When the module checks itself inside a
+process, it runs a huge input only after its twin has passed.
 
 The test inputs are the ones of the regression tests that ship with the
-upstream fixes, plus one variant. They are malformed messages of a few octets;
-nothing here goes beyond making an unfixed parser throw.
+upstream fixes, plus the variants marked above. They are malformed messages of
+a few octets; nothing here goes beyond making an unfixed parser throw or
+allocate.
+
+Under the hook, on 2026-12-09 in the test application `com.android.traceur`
+(started twice, without a window): version 1.1.0 logged `active
+(CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks passed` both times,
+without having to deoptimize the loop over the parts. The 33 are the 16 checks
+of the first two issues and 17 for CVE-2026-55265: every row of the last two
+tables, so all three guards are reached from the parser's own code and the
+upstream test message comes back as "no message". The log also shows the
+checks of the first two issues being run a second time after all hooks were in
+place. The status lines and the module's log are in
+`device/2026-12-09-secbackports-1.1.0-test.log`.
 
 ## Not verified yet
 
+- The phone process has not started with version 1.1.0 yet. What is verified
+  is the same code in another process of the same phone.
 - A real malformed message has not been sent to the phone. The evidence is the
   module's checks, which run the test inputs through the hooked parser in the
   phone process itself.
@@ -111,17 +230,12 @@ nothing here goes beyond making an unfixed parser throw.
 - A hook protects the processes it is scoped to. Google Messages carries its own
   copy of the parser and is updated through the Play Store. The Bluetooth
   process was not analysed.
-- CVE-2026-49932 (bulletin 2026-09) is a third issue in the same class: a
+- CVE-2026-49932 (bulletin 2026-09) is a fourth issue in the same class: a
   missing data length check, unbounded nesting and an unchecked nested body in
   `parseParts`. It was present on build 217 and is fixed in build 219, where
   the log messages of its fix are in the framework. This module does not
-  handle it.
-- The message with a huge part header length still ends in OutOfMemoryError on
-  build 219. Newer upstream code rejects it with a length check in
-  `skipWapValue` and `parseParts` (`isInvalidLength`). That check is in neither
-  of the two fixes ported here nor in the September fix, and the bulletin
-  entry it belongs to has not been identified. An earlier version of this
-  record took this message as evidence for CVE-2026-49932; that was wrong.
+  handle it, and its guards for CVE-2026-55265 leave the length of the part
+  data to that fix.
 - CVE-2026-58882 (bulletin 2026-11), a crash loop on a WAP push message that
   cannot be decoded, is in `telephony-common.jar` and has not been analysed.
 
@@ -162,6 +276,14 @@ nothing here goes beyond making an unfixed parser throw.
    had two lines. The test scope and its record were removed afterwards. The
    phone process was not restarted, so it runs the hooks of 1.0.0 until its
    next start; its first record line appears then.
+9. 15:11:51 Version 1.1.0 installed over 1.0.1 (SHA-256 `1b0881c7…3bb1`), which
+   adds the guards for CVE-2026-55265. The framework kept the module enabled
+   and its scope.
+10. 15:12:13 and 15:12:39 Checked in the test application with two starts:
+    both logged 33 passed checks for all three issues, with no crash entry.
+    The test scope and its record were removed afterwards.
+11. The phone process was again not restarted. It still runs the code of
+    1.0.0 and loads 1.1.0 at its next start.
 
 To roll back, disable the module in the LSPosed manager (or `cli modules
 disable io.github.thesingular.secbackports` in the Vector module folder) and
