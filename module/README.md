@@ -25,6 +25,11 @@ echo "sdk.dir=$HOME/Android/Sdk" > local.properties
 The package is written to `app/build/outputs/apk/release/app-release.apk`. It
 is signed with the debug key of the machine that builds it.
 
+From version 1.1.0 on, the [releases](https://github.com/TheSingular/xiaomi12t-security/releases)
+of this repository carry the package as it was built for and installed on the
+phone above. A package signed on one machine does not install over one signed
+on another: uninstall the first before installing the second.
+
 ## Install
 
 1. Install the package: `adb install -r app-release.apk`.
