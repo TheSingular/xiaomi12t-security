@@ -35,9 +35,15 @@ Captured over adb on 2026-12-09, after the update described below
 | Google Play system update | 2026-10-01 |
 | Kernel | 5.10.246, GKI release `android12-5.10-2025-12_r5` (2026-07-16) |
 | Newest certified kernel for this line | `android12-5.10-2026-10_r2` (5.10.269, 2026-11-26) |
+| Security update end date stated by Xiaomi | 2026-10-13 |
 
 Until that day the phone ran OS2.0.217.0.VLQMIXM: patch level 2026-08-01,
 kernel 5.10.236 (`android12-5.10-2025-05_r3`, 2025-07-14).
+
+Xiaomi's Product Software Support Information gives 2026-10-13 as the security
+update end date for the Xiaomi 12T (launch date 2022-10-13). When checked on
+2026-12-09, the phone was not yet on Xiaomi's separate end-of-life product
+list, which was last updated on 2026-12-04.
 
 ### How OS2.0.219.0 got onto the phone
 
@@ -166,3 +172,5 @@ the public bulletins and commit histories listed below; see [NOTICE](NOTICE).
 - MediaTek Product Security Bulletins: <https://corp.mediatek.com/product-security-bulletin>
 - GKI `android12-5.10` release builds: <https://source.android.com/docs/core/architecture/kernel/gki-android12-5_10-release-builds>
 - Build OS2.0.219.0.VLQMIXM: <https://xmfirmwareupdater.com/hyperos/plato/stable/OS2.0.219.0.VLQMIXM/>
+- Xiaomi's security update pages, with the end-of-life product list and the
+  link to the Product Software Support Information: <https://trust.mi.com/misrc/updates/phone>
