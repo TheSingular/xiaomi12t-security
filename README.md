@@ -102,12 +102,12 @@ Android Security Bulletins 2026-09 to 2026-12 (`triage/summary.md`):
 | Bulletin | official update, installed | play, installed | play, pending | manual, fixed | manual, open | kernel, open | vendor, no path | not applicable | Rows |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2026-09 | 51 | 11 | 0 | 0 | 0 | 3 | 14 | 93 | 172 |
-| 2026-10 | 0 | 0 | 0 | 1 | 12 | 0 | 1 | 11 | 25 |
+| 2026-10 | 0 | 0 | 0 | 2 | 11 | 0 | 1 | 11 | 25 |
 | 2026-11 | 0 | 0 | 3 | 1 | 86 | 19 | 23 | 83 | 215 |
 | 2026-12 | 0 | 0 | 3 | 0 | 7 | 0 | 1 | 10 | 21 |
-| **Total** | 51 | 11 | 6 | 2 | 105 | 22 | 39 | 197 | 433 |
+| **Total** | 51 | 11 | 6 | 3 | 104 | 22 | 39 | 197 | 433 |
 
-- The 2 `manual, fixed` rows are the two parser issues below, closed by the
+- The 3 `manual, fixed` rows are the three parser issues below, closed by the
   hook module for the phone process.
 - The 51 `official update` rows are closed by OS2.0.219.0, which is installed.
   This rests on the patch level the build declares; one of the 51 was checked
@@ -118,15 +118,13 @@ Android Security Bulletins 2026-09 to 2026-12 (`triage/summary.md`):
   (11 critical, 27 high, 61 medium); see `triage/mediatek-mt6895.csv`.
 - Five rows were checked against the phone:
   - CVE-2026-58865 (2026-10, critical) and CVE-2026-58814 (2026-11, critical)
-    are both present in the framework's MMS PDU parser. A fix for both is
-    installed as a hook module and passes its 16 checks inside the phone
-    process at every start of it; see
-    [fixes/mms-pdu-parser.md](fixes/mms-pdu-parser.md).
+    are both present in the framework's MMS PDU parser.
   - CVE-2026-55265 (2026-10, critical) is present in the same parser. The
     bulletin names no source change for it; it was matched to one through its
-    bug number. Guards for it are installed as version 1.1.0 of the module
-    and passed their checks in a test process on the phone. The phone process
-    loads them at its next start, so the row still counts as open.
+    bug number.
+  - Guards for these three are installed as a hook module, which passes its
+    33 checks inside the phone process at every start of it; see
+    [fixes/mms-pdu-parser.md](fixes/mms-pdu-parser.md).
   - CVE-2026-49932 (2026-09, critical) was present in the same parser on 217
     and is fixed in 219: the log messages its fix adds are in the installed
     framework.

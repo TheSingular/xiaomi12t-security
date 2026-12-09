@@ -1,0 +1,15 @@
+# Security Backports 1.1.0, first start of the phone process with this version
+# build OS2.0.219.0.VLQMIXM, patch level 2026-09-01, booted 2026-12-09 15:24:37, read at 15:31:55
+# package SHA-256 1b0881c76fca1dc542e2cdc712e6ef61835a7e1b13f217fff43ca4eab7c63bb1
+#
+# status record (/data/user_de/0/com.android.phone/files/secbackports-status.txt):
+2026-12-09T15:25:21+03:00 module=1.1.0 build=OS2.0.219.0.VLQMIXM process=com.android.phone pid=3968 mms-pdu-parser: active (CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks passed
+#
+# framework log, lines about this module (/data/adb/lspd/log/modules_*.log):
+[ 2026-12-09T15:25:20.904     1001:  3968:  3968 D/VectorModuleManager ] Loading module io.github.thesingular.secbackports
+[ 2026-12-09T15:25:20.907     1001:  3968:  3968 V/VectorModuleManager ] Loading class class io.github.thesingular.secbackports.ModuleMain
+[ 2026-12-09T15:25:20.907     1001:  3968:  3968 D/VectorModuleManager ] Loaded module io.github.thesingular.secbackports successfully.
+#
+# phone process: pid 3968, mVoiceRegState=0(IN_SERVICE)
+# entries in the crash buffer that name the phone process: 0
+# module log lines still in the log buffer when this was read: 0

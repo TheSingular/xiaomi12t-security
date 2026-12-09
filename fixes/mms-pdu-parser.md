@@ -1,16 +1,9 @@
 # MMS PDU parser: CVE-2026-58865, CVE-2026-58814 and CVE-2026-55265
 
-Status on 2026-12-09:
-
-- CVE-2026-58865 and CVE-2026-58814: the module is installed, enabled for the
-  phone process and confirmed there. It is loaded when that process starts and
-  logged 16 passed checks. Both issues are closed for the phone process, and
-  only for it (see Limits).
-- CVE-2026-55265: the guards are in version 1.1.0 of the module, which is
-  installed. In a test process on the phone it passed all 33 checks under the
-  hook, twice. The phone process still runs the code of version 1.0.0, which it
-  loaded at its last start, and loads 1.1.0 at its next start. Until then this
-  issue is open on the phone.
+Status on 2026-12-09: version 1.1.0 of the module is installed, enabled for the
+phone process and confirmed there. It is loaded when that process starts, and
+at its start at 15:25 it recorded 33 passed checks for all three issues. They
+are closed for the phone process, and only for it (see Limits).
 
 ## The issues
 
@@ -217,10 +210,15 @@ checks of the first two issues being run a second time after all hooks were in
 place. The status lines and the module's log are in
 `device/2026-12-09-secbackports-1.1.0-test.log`.
 
+In the phone process itself, after a reboot on 2026-12-09: the framework loaded
+version 1.1.0 into `com.android.phone` at 15:25:20, and the module recorded
+`active (CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks passed` a
+second later. The phone was in service and the crash buffer had no entry for
+the process. The record line and the framework's log lines are in
+`device/2026-12-09-secbackports-1.1.0-phone-process.log`.
+
 ## Not verified yet
 
-- The phone process has not started with version 1.1.0 yet. What is verified
-  is the same code in another process of the same phone.
 - A real malformed message has not been sent to the phone. The evidence is the
   module's checks, which run the test inputs through the hooked parser in the
   phone process itself.
@@ -282,8 +280,14 @@ place. The status lines and the module's log are in
 10. 15:12:13 and 15:12:39 Checked in the test application with two starts:
     both logged 33 passed checks for all three issues, with no crash entry.
     The test scope and its record were removed afterwards.
-11. The phone process was again not restarted. It still runs the code of
-    1.0.0 and loads 1.1.0 at its next start.
+11. The phone process was again not restarted. It still ran the code of
+    1.0.0 and was to load 1.1.0 at its next start.
+12. 15:24:36 The owner rebooted the phone. At 15:25:20 the framework loaded the
+    module into the phone process (uid 1001, pid 3968), and at 15:25:21 the
+    module wrote its first line to the status record of that process: version
+    1.1.0, `active (CVE-2026-58865, CVE-2026-58814, CVE-2026-55265): 33 checks
+    passed`. The phone was in service, with no crash entry. The module's own
+    log lines had left the log buffer seven minutes later; the record had not.
 
 To roll back, disable the module in the LSPosed manager (or `cli modules
 disable io.github.thesingular.secbackports` in the Vector module folder) and
