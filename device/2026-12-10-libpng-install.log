@@ -1,0 +1,40 @@
+# libpng (CVE-2026-58936), installation of the KernelSU module secbackports_libpng
+# build OS2.0.219.0.VLQMIXM, patch level 2026-09-01
+#
+# 11:56:56 before: previous boot completed, NoMount boot marker absent, stock files as pinned:
+8fbf796fbcbfd4f9 /system/lib/libpng.so
+5b96c22e552f733e /system/lib64/libpng.so
+#
+# 11:57 installed with ksud module install (NoMount metainstall); the installer ran its checks:
+#   secbackports_libpng_v1.0.0.zip sha256 72d6bedd6f436c59f4ecf8f10ef8b9439f02bc74447d241ebf0c646e8ba34114
+#     - /system/lib64/libpng.so is the stock file of OS2.0.219.0.VLQMIXM.
+#     - /system/lib/libpng.so is the stock file of OS2.0.219.0.VLQMIXM.
+# staged files (mode, owner, label, sha256 prefix):
+-rw-r--r-- root root u:object_r:system_lib_file:s0  b1070fb0c05a system/lib/libpng.so
+-rw-r--r-- root root u:object_r:system_lib_file:s0  267cc586cf4a system/lib64/libpng.so
+#
+# 11:57:37 rebooted; boot completed, reachable again at about 11:59:40
+#
+# NoMount (kernel log): loading module secbackports_libpng at 16.29 s
+# NoMount rules:
+/system/lib/libpng.so -> /data/adb/modules/secbackports_libpng/system/lib/libpng.so
+/system/lib64/libpng.so -> /data/adb/modules/secbackports_libpng/system/lib64/libpng.so
+#
+# module log:
+12-10 11:58:06 boot check: the firmware's own libpng is the expected build (system image c2b81e77b99f)
+2026-12-10T11:58:43+0300 active: libpng 1.6.44 (AOSP cf863a8a2ea0) is served for 64-bit and 32-bit
+#
+# which code runs, read from the processes' memory (NoMount reports the original files' inodes
+# in stat and in /proc/<pid>/maps, so only the content tells):
+zygote64 (started 11:58:06): mapped libpng says: libpng version 1.6.44
+zygote (started 11:58:06): mapped libpng says: libpng version 1.6.44
+system_server (started 11:58:08): mapped libpng says: libpng version 1.6.44
+com.android.systemui (started 11:58:31): mapped libpng says: libpng version 1.6.44
+#
+# 12:01 PNG decodes compared with the stock results recorded before the installation (same files):
+#   17 images through BitmapFactory in a 64-bit and a 32-bit process: 34 of 34 identical
+#
+# 12:03:18 (uptime 329 s): no skip_mount; no new tombstone; no crash entries in dropbox; the
+# crash buffer holds one entry, the child of init that was to start update_verifier and aborted
+# because the property vold.decrypt does not exist on this firmware (init: "cannot expand
+# arguments ... '${vold.decrypt}'"), which does not concern this module.

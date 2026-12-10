@@ -19,6 +19,7 @@ and confirmed in the phone process.
 | `triage/` | The tables, and `decisions.json` with the decisions made by hand |
 | `fixes/` | One record per ported fix: the finding, the change, the test results |
 | `module/` | The LSPosed module that carries the ported fixes, and its test harness |
+| `native/` | KernelSU modules for fixes in native code, with their tests |
 | `tools/` | The scripts that download the bulletins and build the tables |
 | `device/` | Logs of changes made to the phone |
 
@@ -95,7 +96,7 @@ Xiaomi or MediaTek builds in `/system/apex`. Fixes that the bulletins deliver
 for them through Google Play do not arrive here; those rows are in the
 `manual` lane.
 
-## State on 2026-12-09
+## State on 2026-12-10
 
 Android Security Bulletins 2026-09 to 2026-12 (`triage/summary.md`):
 
@@ -103,12 +104,13 @@ Android Security Bulletins 2026-09 to 2026-12 (`triage/summary.md`):
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | 2026-09 | 51 | 11 | 0 | 0 | 0 | 3 | 14 | 93 | 172 |
 | 2026-10 | 0 | 0 | 0 | 2 | 11 | 0 | 1 | 11 | 25 |
-| 2026-11 | 0 | 0 | 3 | 1 | 86 | 19 | 23 | 83 | 215 |
+| 2026-11 | 0 | 0 | 3 | 2 | 84 | 19 | 23 | 84 | 215 |
 | 2026-12 | 0 | 0 | 3 | 0 | 7 | 0 | 1 | 10 | 21 |
-| **Total** | 51 | 11 | 6 | 3 | 104 | 22 | 39 | 197 | 433 |
+| **Total** | 51 | 11 | 6 | 4 | 102 | 22 | 39 | 198 | 433 |
 
-- The 3 `manual, fixed` rows are the three parser issues below, closed by the
-  hook module for the phone process.
+- The 4 `manual, fixed` rows are the three parser issues below, closed by the
+  hook module for the phone process, and CVE-2026-58936, closed by the libpng
+  module in `native/`.
 - The 51 `official update` rows are closed by OS2.0.219.0, which is installed.
   This rests on the patch level the build declares; one of the 51 was checked
   in the code (CVE-2026-49932, below).
@@ -116,7 +118,7 @@ Android Security Bulletins 2026-09 to 2026-12 (`triage/summary.md`):
   contains each fix has not been checked.
 - MediaTek's own bulletins for the same months list MT6895 in 99 entries
   (11 critical, 27 high, 61 medium); see `triage/mediatek-mt6895.csv`.
-- Five rows were checked against the phone:
+- Seven rows were checked against the phone:
   - CVE-2026-58865 (2026-10, critical) and CVE-2026-58814 (2026-11, critical)
     are both present in the framework's MMS PDU parser.
   - CVE-2026-55265 (2026-10, critical) is present in the same parser. The
@@ -129,6 +131,13 @@ Android Security Bulletins 2026-09 to 2026-12 (`triage/summary.md`):
     and is fixed in 219: the log messages its fix adds are in the installed
     framework.
   - CVE-2026-58854 (2026-10) does not apply: the phone has no tuner service.
+  - CVE-2026-58936 (2026-11, critical) is present in the libpng of `/system`,
+    but none of the phone's PNG readers makes the calls that trigger it. A
+    libpng built from AOSP with the fix is installed as a KernelSU module and
+    served in its place since 2026-12-10; see [fixes/libpng.md](fixes/libpng.md).
+  - CVE-2026-58984 (2026-11, critical) does not apply: its fix is for Trusty
+    TEE code, and this phone's TEEs are Microtrust ISEE and MediaTek's
+    GenieZone, which runs MediaTek's own services without binder.
 
 ## Limits
 
@@ -159,6 +168,7 @@ kernel changes. Downloaded pages go to `cache/` and are only read as data.
 - Tables: see Regenerate above. `triage/decisions.json` is edited by hand.
 - Module: see [module/README.md](module/README.md) for building, installing,
   checking and removing it.
+- Native fixes: see [native/README.md](native/README.md).
 
 ## Licence
 

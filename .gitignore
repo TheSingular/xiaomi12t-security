@@ -12,3 +12,7 @@ __pycache__/
 
 # Built packages, wherever they end up
 *.apk
+
+# Native fixes: build output, the fetched libpng source and the module zips
+native/*/build/
+native/dist/

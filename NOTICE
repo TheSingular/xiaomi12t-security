@@ -21,5 +21,10 @@ project's own assessment for one device.
 The module in module/ follows changes of the Android Open Source Project and
 uses inputs of its regression tests; see module/NOTICE.
 
+native/libpng/build.sh builds libpng from the Android Open Source Project's
+copy (platform/external/libpng). The source is fetched at build time and is not
+part of this repository; the module zip it makes carries libpng's own licence
+file as LICENSE-libpng.
+
 This project is not affiliated with Xiaomi, MediaTek, Arm or Google, and
 contains none of their binaries.

@@ -1,0 +1,6 @@
+id=secbackports_libpng
+name=Security Backports: libpng
+version=v1.0.0
+versionCode=1
+author=TheSingular
+description=Serves libpng built from AOSP (1.6.44 line, commit cf863a8a) with the fixes for CVE-2026-58936 (Android Security Bulletin 2026-11) in place of /system/lib/libpng.so and /system/lib64/libpng.so. Made for OS2.0.219.0.VLQMIXM; checked at install and at every boot.
